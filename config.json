@@ -1,0 +1,23 @@
+{
+  "project": "AITOON NETWORK",
+  "version": "1.0.0",
+  "budget": 0,
+  "daily_target": 2,
+  "platform": "YouTube Shorts",
+  "content_style": "Roblox In This World",
+  "automation": {
+    "research": true,
+    "scriptwriting": true,
+    "asset_generation": true,
+    "video_editing": true,
+    "quality_check": true,
+    "publishing": false,
+    "analytics": true
+  },
+  "rules": {
+    "paid_services": false,
+    "paid_credits": false,
+    "fake_publish_claims": false,
+    "manual_approval_before_publish": true
+  }
+}
