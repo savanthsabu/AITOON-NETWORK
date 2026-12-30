@@ -1,77 +1,79 @@
 import json
+import random
 from pathlib import Path
 from datetime import datetime
 
 ROOT = Path(__file__).parent
-CONFIG_FILE = ROOT / "config.json"
+CONFIG = ROOT / "config.json"
+
+STORIES = [
+    {
+        "title": "The New Kid In Town",
+        "hook": "Nobody wanted to talk to the new kid.",
+        "scenes": [
+            "A new character arrives in town.",
+            "Everyone ignores the newcomer.",
+            "A mysterious event changes everything.",
+            "The town discovers the newcomer's secret."
+        ],
+        "ending": "The newcomer becomes the town's unexpected hero."
+    },
+    {
+        "title": "One Day Without Rules",
+        "hook": "The mayor made one announcement that changed everything.",
+        "scenes": [
+            "The mayor announces an experiment.",
+            "Residents start doing whatever they want.",
+            "A disagreement creates chaos.",
+            "One character finds a solution."
+        ],
+        "ending": "The town learns why rules matter."
+    }
+]
 
 
-def load_config():
-    if not CONFIG_FILE.exists():
-        raise FileNotFoundError("config.json is missing!")
-
-    with open(CONFIG_FILE, "r", encoding="utf-8") as file:
-        return json.load(file)
-
-
-def setup_workspace():
-    folders = [
-        "ideas",
-        "scripts",
-        "assets",
-        "voiceovers",
-        "videos",
-        "published",
-        "reports"
-    ]
-
-    for folder in folders:
+def create_folders():
+    for folder in ["ideas", "scripts", "assets",
+                   "voiceovers", "videos", "reports"]:
         (ROOT / folder).mkdir(exist_ok=True)
 
-    print("[OK] Production workspace ready.")
 
+def generate_story():
+    story = random.choice(STORIES)
 
-def create_daily_report(config):
-    today = datetime.now().strftime("%Y-%m-%d")
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
 
-    report = {
-        "project": config["project"],
-        "date": today,
-        "daily_target": config["daily_target"],
-        "completed": 0,
-        "status": "Awaiting production",
-        "tasks": [
-            "Research story ideas",
-            "Write scripts",
-            "Generate visual assets",
-            "Create voiceovers",
-            "Assemble videos",
-            "Review video quality",
-            "Prepare publishing"
-        ]
-    }
+    script = f"# {story['title']}\n\n"
+    script += f"## Opening Hook\n{story['hook']}\n\n"
 
-    report_path = ROOT / "reports" / f"{today}.json"
+    for i, scene in enumerate(story["scenes"], 1):
+        script += f"## Scene {i}\n{scene}\n\n"
 
-    with open(report_path, "w", encoding="utf-8") as file:
-        json.dump(report, file, indent=2)
+    script += f"## Ending\n{story['ending']}\n"
 
-    print(f"[OK] Daily report created: {report_path}")
+    output = ROOT / "scripts" / f"story_{timestamp}.md"
+    output.write_text(script, encoding="utf-8")
+
+    print(f"Story created: {output.name}")
 
 
 def main():
-    print("==============================")
-    print("       AITOON NETWORK")
-    print("    PRODUCTION CONTROLLER")
-    print("==============================")
+    print("AITOON NETWORK PRODUCTION ENGINE")
 
-    config = load_config()
+    if not CONFIG.exists():
+        print("ERROR: config.json missing")
+        return
 
-    setup_workspace()
-    create_daily_report(config)
+    with open(CONFIG, encoding="utf-8") as file:
+        config = json.load(file)
 
-    print("\nSystem initialized successfully.")
-    print("Production automation is not yet connected.")
+    create_folders()
+    generate_story()
+
+    print(f"Project: {config['project']}")
+    print("Story generation complete.")
+    print("Video generation: Not connected.")
+    print("Publishing: Not connected.")
 
 
 if __name__ == "__main__":
